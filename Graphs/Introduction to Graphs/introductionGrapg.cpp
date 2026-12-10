@@ -48,6 +48,26 @@ public:
         
     }
 
+    // DFS traversal
+    void dfsHelper(int u, vector<bool>& vis) {
+        cout << u << " ";
+        vis[u] = true;
+
+        for(int v : l[u]) {
+            if(!vis[v]) {
+                dfsHelper(v, vis);
+            }
+        }
+    }
+
+    void dfs() {
+        int src = 0;
+        vector<bool> vis(V, false);
+
+        dfsHelper(src, vis);
+        cout<< endl;
+    }
+
 };
 
 int main() {
@@ -56,9 +76,12 @@ int main() {
     g.addEgde(0, 1);
     g.addEgde(1, 2);
     g.addEgde(1, 3);
-    g.addEgde(2, 3);
     g.addEgde(2, 4);
 
+    cout << "Dfs : ";
+    g.dfs();
+
+    cout << "Bfs : ";
     g.bfs();
     return 0;
 }
